@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dfg8hvrfiyyxy"]
+
+[ext_resource type="Script" uid="uid://nqtefdotvhos" path="res://datetime.gd" id="1_404qa"]
+
+[node name="Datetime" type="Node"]
+script = ExtResource("1_404qa")

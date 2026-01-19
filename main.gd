@@ -45,15 +45,20 @@ func send_sensor_data() -> void:
 	if ws_connected:
 		var gyro: Vector3 = Input.get_gyroscope()
 		var accel: Vector3 = Input.get_accelerometer()
+		var mag: Vector3 = Input.get_magnetometer()
 		
 		var gyroJSON: String
 		var accelJSON: String
+		var magJSON: String
 		if OS.has_feature("mobile"):
 			gyroJSON = JSON.stringify({
 				"x": gyro.x, "y": gyro.y, "z": gyro.z, "datetime": Datetime.now(), "sensor": "gyroscope"
 			})
 			accelJSON = JSON.stringify({
 				"x": accel.x, "y": accel.y, "z": accel.z, "datetime": Datetime.now(), "sensor": "accelerometer"
+			})
+			magJSON = JSON.stringify({
+				"x": mag.x, "y": mag.y, "z": mag.z, "datetime": Datetime.now(), "sensor": "magnetometer"
 			})
 		else:
 			gyroJSON = JSON.stringify({
@@ -62,12 +67,16 @@ func send_sensor_data() -> void:
 			accelJSON = JSON.stringify({
 				"x": randi_range(2, 8), "y": randi_range(2, 8), "z": randi_range(2, 8), "datetime": Datetime.now(), "sensor": "accelerometer"
 			})
+			magJSON = JSON.stringify({
+				"x": randi_range(2, 4), "y": randi_range(2, 4), "z": randi_range(2, 4), "datetime": Datetime.now(), "sensor": "magnetometer"
+			})
 		
 		print("connected_peers: ", str(connected_peers))
 		if connected_peers.size() > 0:
 			ws_peer.set_target_peer(1)
 			ws_peer.put_packet(gyroJSON.to_utf8_buffer())
 			ws_peer.put_packet(accelJSON.to_utf8_buffer())
+			ws_peer.put_packet(magJSON.to_utf8_buffer())
 
 
 func _on_peer_connected(id: int):

@@ -64,6 +64,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="GestureButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/GestureContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("2_h2yge")
